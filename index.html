@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>游春图 A Spring Outing - 凌玄 Xuan Ling</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #fff;
+      color: #000;
+      font-family: 'Helvetica Neue', Helvetica, 'Noto Sans SC', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .info {
+      width: 80%;
+      max-width: 1000px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+    .left-info {
+      text-align: left;
+    }
+    .right-info {
+      text-align: right;
+    }
+    h1 {
+      font-size: 2em;
+      margin: 0.2em 0;
+    }
+    h2 {
+      font-size: 1.3em;
+      margin: 0.2em 0;
+      font-weight: normal;
+    }
+    .meta {
+      font-size: 1em;
+      line-height: 1.4;
+    }
+    .video-container {
+      width: 80%;
+      max-width: 1000px;
+      position: relative;
+    }
+    video {
+      width: 100%;
+      height: auto;
+      display: none;
+    }
+    .poster {
+      width: 100%;
+      background: #fff url('poster.jpg') center center no-repeat;
+      background-size: cover;
+      aspect-ratio: 16/9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.8s ease;
+    }
+    .poster.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .play-text {
+      font-size: 1em;
+      color: #000;
+      background: rgba(255,255,255,0.7);
+      padding: 0.5em 1em;
+      border-radius: 2em;
+    }
+    footer {
+      margin-top: 50px;
+      font-size: 0.8em;
+      text-align: center;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <div class="info">
+    <div class="left-info">
+      <h1>游春图  A Spring Outing</h1>
+      <h2>凌玄  Xuan Ling</h2>
+    </div>
+    <div class="right-info meta">
+      <div>2025</div>
+      <div>9′52″</div>
+    </div>
+  </div>
+
+  <div class="video-container">
+    <div class="poster" id="poster">
+      <div class="play-text">点击播放 / Click to Play</div>
+    </div>
+    <video id="video" controls>
+      <source src="video.mp4" type="video/mp4">
+      您的浏览器不支持视频播放。
+    </video>
+  </div>
+
+  <footer>© 2025 Xuan Ling All Rights Reserved</footer>
+
+  <script>
+    const poster = document.getElementById('poster');
+    const video = document.getElementById('video');
+    poster.addEventListener('click', () => {
+      poster.classList.add('hidden');
+      setTimeout(() => {
+        poster.style.display = 'none';
+        video.style.display = 'block';
+        video.play();
+      }, 800);
+    });
+  </script>
+</body>
+</html>
